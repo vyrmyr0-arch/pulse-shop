@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cart — PULSE</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="index.html">⚡ PULSE</a>
+  <button class="burger">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="shop.html">Shop</a>
+    <a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="cart.html" class="on cart-btn">🛒 Cart<span class="badge" style="display:none">0</span></a>
+  </div>
+</div></nav>
+
+<section class="wrap" style="max-width:640px">
+  <div class="sec-title">Your cart</div>
+  <div class="sec-sub">Items live in your browser (localStorage). Refresh-friendly.</div>
+  <div id="cartbox"></div>
+</section>
+
+<footer><div class="wrap"><a class="logo" href="index.html">⚡ PULSE</a><p style="margin-top:8px">Demo checkout — nothing is actually charged.</p></div></footer>
+<script src="assets/app.js"></script>
+<script>initCartPage();</script>
+</body>
+</html>

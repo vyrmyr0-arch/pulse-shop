@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PULSE SHOP — Gear for the fast life</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="index.html">⚡ PULSE</a>
+  <button class="burger">☰</button>
+  <div class="nav-links">
+    <a href="index.html" class="on">Home</a><a href="shop.html">Shop</a>
+    <a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="cart.html" class="cart-btn">🛒 Cart<span class="badge" style="display:none">0</span></a>
+  </div>
+</div></nav>
+
+<div class="hero wrap">
+  <span class="orb" style="top:20%;left:6%">🎧</span>
+  <span class="orb" style="top:60%;right:8%;animation-delay:1.2s">🛸</span>
+  <span class="orb" style="top:10%;right:22%;animation-delay:2.1s">⌚</span>
+  <h1>Gear that moves<br><span class="g">as fast as you do</span></h1>
+  <p>Audio, wearables, drones and desk toys — hand-picked, fast-shipped, no filler. Built for people who actually use what they buy.</p>
+  <a class="btn p" href="shop.html">Shop everything</a>
+  <a class="btn s" href="about.html" style="margin-left:10px">Why us</a>
+</div>
+
+<div class="marquee"><div class="track">
+  <span>FREE SHIPPING OVER $75</span><span>·</span><span>30-DAY RETURNS</span><span>·</span><span>2-YEAR WARRANTY</span><span>·</span><span>NEW DROPS WEEKLY</span><span>·</span>
+  <span>FREE SHIPPING OVER $75</span><span>·</span><span>30-DAY RETURNS</span><span>·</span><span>2-YEAR WARRANTY</span><span>·</span><span>NEW DROPS WEEKLY</span><span>·</span>
+</div></div>
+
+<section class="wrap">
+  <div class="sec-title reveal">🔥 Hot right now</div>
+  <div class="sec-sub reveal">The stuff flying off the shelves this week.</div>
+  <div class="grid" id="hot"></div>
+</section>
+
+<section class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><b data-count="48210">0</b><br><span>orders shipped</span></div>
+    <div class="stat reveal"><b data-count="4900">0</b><br><span>5-star reviews</span></div>
+    <div class="stat reveal"><b data-count="120">0</b><br><span>products curated</span></div>
+    <div class="stat reveal"><b data-count="24">0</b><br><span>hour support</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-title reveal">Shop by vibe</div>
+  <div class="sec-sub reveal">Four corners of the store. Pick your poison.</div>
+  <div class="grid" id="cats"></div>
+</section>
+
+<footer><div class="wrap foot-grid">
+  <div><a class="logo" href="index.html">⚡ PULSE</a><p style="margin-top:10px">Demo store built as a template. No real checkout — just vibes and localStorage.</p></div>
+  <div><b style="color:var(--ink)">Shop</b><a href="shop.html">All products</a><a href="cart.html">Cart</a><a href="product.html?id=1">Featured item</a></div>
+  <div><b style="color:var(--ink)">Company</b><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+</div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+// hot picks + category tiles
+const hotEl=document.getElementById('hot');
+hotEl.innerHTML=PRODUCTS.filter(p=>p.tag).slice(0,4).map(cardHTML).join('');
+const catIcons={audio:'🎧',wear:'⌚',home:'🏠',tech:'🚀'};
+document.getElementById('cats').innerHTML=Object.entries(CATS).map(([k,v])=>
+  `<a class="card reveal" href="shop.html" style="text-decoration:none"><div class="thumb">${catIcons[k]}</div><div class="nm">${v}</div><div style="color:var(--dim);font-size:12px;margin-top:4px">${PRODUCTS.filter(p=>p.cat===k).length} items</div></a>`).join('');
+bindCards(document);reveal();
+</script>
+</body>
+</html>
